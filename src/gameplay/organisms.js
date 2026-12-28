@@ -60,7 +60,7 @@ export function OrganismList() {
                       actions.speciesEvolution(organism.name)
                     }}
                   >
-                    Reproduce
+                    <img src="graphics/reproduce.png" alt="Reproduce" />
                   </button>
                 </div>
               )
