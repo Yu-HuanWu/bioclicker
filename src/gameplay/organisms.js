@@ -41,7 +41,7 @@ export function OrganismList() {
                 title={organism.text}
                 className="Organism">
                   <img src={organism.imagePath} alt={organism.name} width="100" height="100" />
-                  <div>
+                  <div className="OrganismInfo">
                     {organism.name} <br/>
                     requires {organism.biomassCost} biomass {organism.energyCost !== 0 &&
                       `and ${organism.energyCost} energy`
@@ -50,7 +50,7 @@ export function OrganismList() {
                       `and ${organism.eps} energy`
                     } per second)
                   </div>
-                  <div>
+                  <div className="OrganismCount">
                     <strong>X {organismCount}</strong>
                   </div>
                   <button
