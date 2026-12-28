@@ -3,7 +3,9 @@ import { useBioStore } from "../store.js"
 export function Events() {
   const traitDescription = useBioStore(s => s.traitDescription);
   const traits = useBioStore(s=> s.traits)
+  const evolvedTraits = useBioStore(s => s.evolvedTraits)
   let currTrait = traits[traitDescription.trait]
+  const traitAcquired = evolvedTraits.some(trait => trait.name === traitDescription.trait)
 
   const event = useBioStore(s => s.event)
   const actions = useBioStore(s => s.actions)
@@ -16,10 +18,17 @@ export function Events() {
         {traitDescription.hover ?
           <>
             {traitDescription.trait} <br/>
-            {currTrait.text} <br/>
-            requires: {currTrait.biomassCost} biomass
-            {currTrait.energyCost !== 0 &&
-              ` and ${currTrait.energyCost} energy`
+            {currTrait.text}
+            {!traitAcquired &&
+              <>
+                <br/>
+                <span className="TraitCost">
+                  requires: {currTrait.biomassCost} biomass
+                  {currTrait.energyCost !== 0 &&
+                    ` and ${currTrait.energyCost} energy`
+                  }
+                </span>
+              </>
             }
           </>
           :
