@@ -77,7 +77,7 @@ const getInitialOrganisms = () => ({
         },
         role: Role.Consumer,
         text: "sun rises from the east, bread rises from the yeast",
-        imagePath: "bioclicker/graphics/testtile.jpeg",
+        imagePath: "graphics/testtile.jpeg",
     },
     "Algae": {
         bps: 10,
