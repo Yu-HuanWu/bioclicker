@@ -135,12 +135,29 @@
   border: 5px inset;
 }
 
+.Organism img {
+  flex-shrink: 0;
+}
+
+.OrganismInfo {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.OrganismCount {
+  flex-shrink: 0;
+  min-width: 3.5em;
+  text-align: center;
+}
+
 .OrganismsList {
   padding: 0px;
 }
 
 .Reproduce {
   width: 20%;
+  flex-shrink: 0;
   padding: 0;
   border: none;
   background: none;
@@ -183,6 +200,10 @@
   border: 5px inset azure;
   padding: 10px;
   box-sizing: border-box;
+}
+
+.TraitCost {
+  color: #68e1f1;
 }
 
 .EventImage {
