@@ -583,25 +583,25 @@ const allEvents = {
         name: "Cosmic Radiation",
         text: "A burst of cosmic radiation detected!",
         description: "Polymerize twice as much!",
-        imagePath: "",
+        imagePath: "graphics/cosmic_radiation.png",
     },
     1: {
         name: "Ice Age",
         text: "Thick smokes and ashes cover the sun. Brr~",
         description: "All organisms ceased biomass and energy production.",
-        imagePath: "",
+        imagePath: "graphics/ice_age.png",
     },
     2: {
         name: "Sunny",
         text: "Clear sky allowing reliable sunshine through.",
         description: "All producers double their biomass and energy production.",
-        imagePath: "",
+        imagePath: "graphics/sunny.png",
     },
     3: {
         name: "Sunny",
         text: "clear sky allowing reliable sunshine through.",
         description: "All producers double their biomass and energy production.",
-        imagePath: "",
+        imagePath: "graphics/sunny.png",
     },
 }
 
