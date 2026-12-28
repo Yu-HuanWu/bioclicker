@@ -200,6 +200,11 @@
   border: 5px inset azure;
   padding: 10px;
   box-sizing: border-box;
+  height: 9.5rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .TraitCost {
