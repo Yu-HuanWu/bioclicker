@@ -73,7 +73,11 @@
 }
 
 .CenterEvents {
-  min-height: 30%;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .CenterEnergy {
@@ -212,6 +216,10 @@
 
 .EventPanel {
   width: 30vw;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .TraitDescription {
@@ -225,6 +233,7 @@
   padding: 10px;
   box-sizing: border-box;
   height: 9.5rem;
+  flex-shrink: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -237,9 +246,16 @@
 
 .EventImage {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: min(240px, calc(100% - 11rem));
+  min-height: 0;
+  object-fit: contain;
   margin-top: 10px;
+  margin-bottom: 8px;
+  border: 5px inset azure;
+  box-sizing: border-box;
 }
 
 .TraitsList {
@@ -276,4 +292,3 @@
   padding-bottom: 80%;
   overflow-wrap: break-word;
 }
-
