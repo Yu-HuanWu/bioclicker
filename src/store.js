@@ -21,7 +21,7 @@ const getInitialOrganisms = () => ({
         },
         role: Role.Consumer,
         text: "sac of fat with gene",
-        imagePath: "bioclicker/graphics/testtile.jpeg",
+        imagePath: "graphics/protobiont.png",
     },
     "Prokaryote": {
         bps: 5,
@@ -35,7 +35,7 @@ const getInitialOrganisms = () => ({
         },
         role: Role.Consumer,
         text: "no nucleus, no problem",
-        imagePath: "",
+        imagePath: "graphics/Prokaryote.png",
     },
     "Cyanobacteria": {
         bps: 5,
@@ -49,7 +49,7 @@ const getInitialOrganisms = () => ({
         },
         role: Role.Producer,
         text: "more (sun) power to you",
-        imagePath: "",
+        imagePath: "graphics/Cyanobacteria.png",
     },
     "Eukaryote": {
         bps: 10,
@@ -63,7 +63,7 @@ const getInitialOrganisms = () => ({
         },
         role: Role.Consumer,
         text: "mo nucleus, mo problem",
-        imagePath: "bioclicker/graphics/testtile.jpeg",
+        imagePath: "graphics/Eukaryote.png",
     },
     "Yeast": {
         bps: 15,
