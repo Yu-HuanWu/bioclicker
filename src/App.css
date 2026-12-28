@@ -73,7 +73,7 @@
 }
 
 .CenterEvents {
-  height: 30%;
+  min-height: 30%;
 }
 
 .CenterEnergy {
@@ -169,10 +169,27 @@
   opacity: 0.45;
 }
 
+.EventPanel {
+  width: 30vw;
+}
+
 .TraitDescription {
   font: 1em "Press start 2P";
   color: azure;
   width: 30vw;
+}
+
+.CurrentEvent {
+  border: 5px inset azure;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.EventImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 10px;
 }
 
 .TraitsList {
