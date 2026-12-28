@@ -9,25 +9,29 @@ export function Events() {
   const actions = useBioStore(s => s.actions)
 
   return (
-    <div>
-      {traitDescription.hover ? 
-        <div 
-          onMouseEnter={() => { actions.changeTraitDescription(false, 0) }}
-          className="TraitDescription"> 
-          {traitDescription.trait} <br/>
-          {currTrait.text} <br/>
-          requires: {currTrait.biomassCost} biomass 
-          {currTrait.energyCost !== 0 &&
-            ` and ${currTrait.energyCost} energy`
-          }
-        </div>
-        :
-        <div onMouseEnter={() => { actions.changeTraitDescription(false, 0) }}
-          className="TraitDescription">
-          <div>Current Event:</div>
-          <div>{event.text}</div>
-          <div>{event.description}</div>
-        </div>
+    <div className="EventPanel">
+      <div
+        onMouseEnter={() => { actions.changeTraitDescription(false, 0) }}
+        className="TraitDescription CurrentEvent">
+        {traitDescription.hover ?
+          <>
+            {traitDescription.trait} <br/>
+            {currTrait.text} <br/>
+            requires: {currTrait.biomassCost} biomass
+            {currTrait.energyCost !== 0 &&
+              ` and ${currTrait.energyCost} energy`
+            }
+          </>
+          :
+          <>
+            <div>Current Event:</div>
+            <div>{event.text}</div>
+            <div>{event.description}</div>
+          </>
+        }
+      </div>
+      {event.imagePath &&
+        <img className="EventImage" src={event.imagePath} alt={event.name} />
       }
     </div>
   )
