@@ -1,4 +1,21 @@
+import { useLayoutEffect, useRef } from "react"
 import { useBioStore } from "../store.js"
+
+function fitTextToBox(element) {
+  if (!element) {
+    return
+  }
+  element.style.fontSize = ""
+  let size = parseFloat(getComputedStyle(element).fontSize)
+  const minSize = 10
+  while (
+    (element.scrollHeight > element.clientHeight + 1 || element.scrollWidth > element.clientWidth + 1) &&
+    size > minSize
+  ) {
+    size -= 0.5
+    element.style.fontSize = `${size}px`
+  }
+}
 
 export function Events() {
   const traitDescription = useBioStore(s => s.traitDescription);
@@ -6,13 +23,22 @@ export function Events() {
   const evolvedTraits = useBioStore(s => s.evolvedTraits)
   let currTrait = traits[traitDescription.trait]
   const traitAcquired = evolvedTraits.some(trait => trait.name === traitDescription.trait)
+  const descriptionRef = useRef(null)
 
   const event = useBioStore(s => s.event)
   const actions = useBioStore(s => s.actions)
 
+  useLayoutEffect(() => {
+    fitTextToBox(descriptionRef.current)
+    const handleResize = () => fitTextToBox(descriptionRef.current)
+    window.addEventListener("resize", handleResize)
+    return () => window.removeEventListener("resize", handleResize)
+  }, [traitDescription.hover, traitDescription.trait, traitAcquired, event, currTrait])
+
   return (
     <div className="EventPanel">
       <div
+        ref={descriptionRef}
         onMouseEnter={() => { actions.changeTraitDescription(false, 0) }}
         className="TraitDescription CurrentEvent">
         {traitDescription.hover ?
