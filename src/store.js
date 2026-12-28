@@ -77,7 +77,7 @@ const getInitialOrganisms = () => ({
         },
         role: Role.Consumer,
         text: "sun rises from the east, bread rises from the yeast",
-        imagePath: "graphics/testtile.jpeg",
+        imagePath: "graphics/Yeast.png",
     },
     "Algae": {
         bps: 10,
@@ -91,7 +91,7 @@ const getInitialOrganisms = () => ({
         },
         role: Role.Producer,
         text: "what's a producer's favorite math? Algae-bra",
-        imagePath: "",
+        imagePath: "graphics/Algae.png",
     },
     "Sponge": {
         bps: 40,
@@ -105,7 +105,7 @@ const getInitialOrganisms = () => ({
         },
         role: Role.Consumer,
         text: "are ya ready kids?",
-        imagePath: "",
+        imagePath: "graphics/Sponge.png",
     },
     "Jellyfish": {
         bps: 90,
@@ -119,7 +119,7 @@ const getInitialOrganisms = () => ({
         },
         role: Role.Consumer,
         text: "when will peanut butter fish evolve?",
-        imagePath: "",
+        imagePath: "graphics/Jellyfish.png",
     },
     "Seaweed": {
         bps: 30,
@@ -133,7 +133,7 @@ const getInitialOrganisms = () => ({
         },
         role: Role.Producer,
         text: "totally legal",
-        imagePath: "",
+        imagePath: "graphics/Seaweed.png",
     },
     "Starfish": {
         bps: 40,
