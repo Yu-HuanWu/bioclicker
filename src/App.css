@@ -53,6 +53,8 @@
 .TraitIconWrap .PixelIcon,
 .OrganismBiomassIcon .PixelIcon,
 .OrganismEnergyIcon .PixelIcon,
+.TraitBiomassIcon .PixelIcon,
+.TraitEnergyIcon .PixelIcon,
 .PolymerizationIcon {
   width: 100%;
   height: 100%;
@@ -779,8 +781,26 @@
 }
 
 .TraitPrice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
   font-size: 9px;
   color: var(--text-muted);
+}
+
+.TraitCostItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.TraitBiomassIcon,
+.TraitEnergyIcon {
+  display: inline-flex;
+  width: 12px;
+  height: 12px;
 }
 
 .TraitPriceAffordable {
@@ -818,12 +838,12 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows:
-      calc(50dvh - var(--mobile-header-h) - 8px)
-      minmax(0, 1fr)
-      minmax(0, 1fr);
-    gap: 8px;
+      calc(40dvh - var(--mobile-header-h))
+      25dvh
+      35dvh;
+    gap: 0;
     min-height: 0;
-    padding: 8px 14px 10px;
+    padding: 0 14px;
     overflow: hidden;
   }
 
@@ -831,6 +851,8 @@
     order: 1;
     height: 100%;
     gap: 8px;
+    padding: 8px 0;
+    box-sizing: border-box;
     overflow: hidden;
   }
 
@@ -931,6 +953,11 @@
     scrollbar-width: thin;
     scrollbar-color: #22d3ee #1e293b;
     padding-right: 4px;
+  }
+
+  .TraitsList {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
   }
 
   .OrganismsList::-webkit-scrollbar,
