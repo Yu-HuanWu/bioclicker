@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react"
 import { useBioStore } from "../store.js"
-import { isTouchPreview } from "./touchPreview.js"
+import { SparkleIcon, assetPath } from "./icons.js"
 
 function fitTextToBox(element) {
   if (!element) {
@@ -19,61 +19,39 @@ function fitTextToBox(element) {
 }
 
 export function Events() {
-  const traitDescription = useBioStore(s => s.traitDescription);
-  const traits = useBioStore(s=> s.traits)
-  const evolvedTraits = useBioStore(s => s.evolvedTraits)
-  let currTrait = traits[traitDescription.trait]
-  const traitAcquired = evolvedTraits.some(trait => trait.name === traitDescription.trait)
   const descriptionRef = useRef(null)
-
   const event = useBioStore(s => s.event)
-  const actions = useBioStore(s => s.actions)
 
   useLayoutEffect(() => {
     fitTextToBox(descriptionRef.current)
     const handleResize = () => fitTextToBox(descriptionRef.current)
     window.addEventListener("resize", handleResize)
     return () => window.removeEventListener("resize", handleResize)
-  }, [traitDescription.hover, traitDescription.trait, traitAcquired, event, currTrait])
+  }, [event])
 
   return (
     <div className="EventPanel">
       <div
         ref={descriptionRef}
-        onMouseEnter={() => { actions.changeTraitDescription(false, 0) }}
-        onClick={() => {
-          if (isTouchPreview()) {
-            actions.changeTraitDescription(false, 0)
-          }
-        }}
         className="TraitDescription CurrentEvent">
-        {traitDescription.hover ?
-          <>
-            {traitDescription.trait} <br/>
-            {currTrait.text}
-            {!traitAcquired &&
-              <>
-                <br/>
-                <span className="TraitCost">
-                  requires: {currTrait.biomassCost} biomass
-                  {currTrait.energyCost !== 0 &&
-                    ` and ${currTrait.energyCost} energy`
-                  }
-                </span>
-              </>
-            }
-          </>
+        <div className="EventBannerIcon">
+          <SparkleIcon />
+        </div>
+        <div className="EventBannerCopy">
+          <div className="EventBannerTitle">{event.text || "Awaiting Event"}</div>
+          <div className="EventDescription">{event.description}</div>
+        </div>
+      </div>
+      <div className="EventHero">
+        {event.name &&
+          <div className="EventNameBadge">{event.name}</div>
+        }
+        {event.imagePath ?
+          <img className="EventImage" src={assetPath(event.imagePath)} alt={event.name} />
           :
-          <>
-            <div>Current Event:</div>
-            <div>{event.text}</div>
-            <div className="EventDescription">{event.description}</div>
-          </>
+          <div className="EventImagePlaceholder" />
         }
       </div>
-      {event.imagePath &&
-        <img className="EventImage" src={event.imagePath} alt={event.name} />
-      }
     </div>
   )
 }
