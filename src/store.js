@@ -21,7 +21,7 @@ const getInitialOrganisms = () => ({
         },
         role: Role.Consumer,
         text: "sac of fat with gene",
-        imagePath: "graphics/Protobiont.png",
+        imagePath: "graphics/protobiont.png",
     },
     "Prokaryote": {
         bps: 5,
@@ -587,19 +587,19 @@ const allEvents = {
     },
     1: {
         name: "Ice Age",
-        text: "Thick smokes and ashes cover the sun. Brr~",
+        text: "Ash clouds hide the sun. Brr~",
         description: "All organisms ceased biomass and energy production.",
         imagePath: "graphics/ice_age.png",
     },
     2: {
         name: "Sunny",
-        text: "Clear sky allowing reliable sunshine through.",
+        text: "Clear skies, steady sunshine.",
         description: "All producers double their biomass and energy production.",
         imagePath: "graphics/sunny.png",
     },
     3: {
         name: "Sunny",
-        text: "clear sky allowing reliable sunshine through.",
+        text: "Clear skies, steady sunshine.",
         description: "All producers double their biomass and energy production.",
         imagePath: "graphics/sunny.png",
     },
