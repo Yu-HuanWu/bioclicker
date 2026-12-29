@@ -1,4 +1,5 @@
 import { useBioStore } from "../store.js"
+import { BiomassIcon, EnergyIcon, assetPath, formatGameNumber } from "./icons.js"
 
 export function DisableEvolution(requirement) {
     const evolvedTraits = useBioStore(s => s.evolvedTraits)
@@ -17,6 +18,10 @@ export function DisableEvolution(requirement) {
     return true
 }
 
+function hasSpeciesImage(imagePath) {
+  return Boolean(imagePath && imagePath.trim())
+}
+
 export function OrganismList() {
   const biomass = useBioStore(s => s.biomass);
   const energy = useBioStore(s => s.energy);
@@ -25,8 +30,8 @@ export function OrganismList() {
   const actions = useBioStore(s => s.actions);
 
   return (
-    <div>
-      <div className="ColumnTitle">Species</div>
+    <div className="SpeciesPanel">
+      <div className="ColumnTitle SectionHeader">Species</div>
       <div className="OrganismsList">
         {Object.keys(organisms)
           .map(key => organisms[key])
@@ -34,44 +39,51 @@ export function OrganismList() {
             let evolutionDisabled = DisableEvolution(organism.require)
             const organismCount = evolvedSpecies[organism.name]
             if (evolutionDisabled && organismCount === undefined) {
-              return <div key={i}></div>
+              return null
             } else {
               return (
                 <div key={i}
                 title={organism.text}
                 className="Organism">
-                  <img src={organism.imagePath} alt={organism.name} width="100" height="100" />
+                  <div className="OrganismPortrait">
+                    {hasSpeciesImage(organism.imagePath) ?
+                      <img src={assetPath(organism.imagePath)} alt={organism.name} />
+                      :
+                      <span className="OrganismPortraitFallback">{organism.name.slice(0, 1)}</span>
+                    }
+                  </div>
                   <div className="OrganismInfo">
-                    <span className="OrganismName">{organism.name}</span> <br/>
-                    <span className="OrganismCosts">
-                      <span className="OrganismCost">
-                        <span className="OrganismBiomassIcon" aria-label="biomass">🧪</span>
-                        {organism.biomassCost}
-                      </span>
-                      {organism.energyCost !== 0 &&
-                        <span className="OrganismEnergyCost">
-                          <span className="OrganismEnergyIcon" aria-label="energy">⚡</span>
-                          {organism.energyCost}
-                        </span>
-                      }
-                    </span> <br/>
+                    <div className="OrganismHeading">
+                      <span className="OrganismName">{organism.name}</span>
+                      <span className="OrganismCount">x{formatGameNumber(organismCount || 0)}</span>
+                    </div>
                     <span className="OrganismRates">
                       <span className="OrganismRate">
                         +{organism.bps}
-                        <span className="OrganismBiomassIcon" aria-label="biomass">🧪</span>
-                        /s
+                        <span className="OrganismBiomassIcon" aria-label="biomass"><BiomassIcon /></span>
+                        per second
                       </span>
                       {organism.eps !== 0 &&
                         <span className="OrganismRate">
                           +{organism.eps}
-                          <span className="OrganismEnergyIcon" aria-label="energy">⚡</span>
-                          /s
+                          <span className="OrganismEnergyIcon" aria-label="energy"><EnergyIcon /></span>
+                          per second
                         </span>
                       }
                     </span>
-                  </div>
-                  <div className="OrganismCount">
-                    <strong>X {organismCount}</strong>
+                    <span className="OrganismCosts">
+                      <span className="OrganismCost">
+                        Cost:
+                        <span className="OrganismBiomassIcon" aria-label="biomass"><BiomassIcon /></span>
+                        {formatGameNumber(organism.biomassCost)}
+                      </span>
+                      {organism.energyCost !== 0 &&
+                        <span className="OrganismEnergyCost">
+                          <span className="OrganismEnergyIcon" aria-label="energy"><EnergyIcon /></span>
+                          {formatGameNumber(organism.energyCost)}
+                        </span>
+                      }
+                    </span>
                   </div>
                   <button
                     className="Reproduce"
@@ -80,7 +92,7 @@ export function OrganismList() {
                       actions.speciesEvolution(organism.name)
                     }}
                   >
-                    <img src="graphics/reproduce.png" alt="Reproduce" />
+                    Reproduce
                   </button>
                 </div>
               )
