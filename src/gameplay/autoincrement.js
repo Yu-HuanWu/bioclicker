@@ -36,36 +36,48 @@ export function AutoIncrement({tbps, teps}) {
     return null
 }
 
-export function AutoIncrementByOrganisms() {
-    const event = useBioStore(s => s.event)
-    const evolvedTraits = useBioStore(s => s.evolvedTraits)
+export function computeProductionRates({ event, evolvedTraits, organisms, evolvedSpecies }) {
     const carbohydrateEvolved = evolvedTraits.filter(trait => {
         return trait.name === "Carbohydrate";
     }).length > 0;
-    const organism = useBioStore(s => s.organisms)
-    const evolvedSpecies = useBioStore(s => s.evolvedSpecies);
     let totalBiomassPerSecond = 0;
     let totalEnergyPerSecond = 0;
-    const counter = useBioStore(s => s.counter)
-    if (counter < 0) { 
-        return
-    }
 
     Object.keys(evolvedSpecies).forEach(organismName => {
         if (event.name === "Ice Age") {
             totalBiomassPerSecond = 0;
             totalEnergyPerSecond = 0;
-        } else if (event.name === "Sunny" && organism[organismName].role === 1) {
-            totalBiomassPerSecond += ((organism[organismName].bps * evolvedSpecies[organismName]) *2);
+        } else if (event.name === "Sunny" && organisms[organismName].role === 1) {
+            totalBiomassPerSecond += ((organisms[organismName].bps * evolvedSpecies[organismName]) *2);
             if (carbohydrateEvolved) {
-                totalEnergyPerSecond += ((organism[organismName].eps * evolvedSpecies[organismName]) *2);
+                totalEnergyPerSecond += ((organisms[organismName].eps * evolvedSpecies[organismName]) *2);
             }
         } else {
-            totalBiomassPerSecond += (organism[organismName].bps * evolvedSpecies[organismName]);
+            totalBiomassPerSecond += (organisms[organismName].bps * evolvedSpecies[organismName]);
             if (carbohydrateEvolved) {
-                totalEnergyPerSecond += (organism[organismName].eps * evolvedSpecies[organismName]);
+                totalEnergyPerSecond += (organisms[organismName].eps * evolvedSpecies[organismName]);
             }
         }
+    })
+
+    return { totalBiomassPerSecond, totalEnergyPerSecond }
+}
+
+export function AutoIncrementByOrganisms() {
+    const event = useBioStore(s => s.event)
+    const evolvedTraits = useBioStore(s => s.evolvedTraits)
+    const organisms = useBioStore(s => s.organisms)
+    const evolvedSpecies = useBioStore(s => s.evolvedSpecies);
+    const counter = useBioStore(s => s.counter)
+    if (counter < 0) { 
+        return
+    }
+
+    const { totalBiomassPerSecond, totalEnergyPerSecond } = computeProductionRates({
+        event,
+        evolvedTraits,
+        organisms,
+        evolvedSpecies,
     })
     return (
         <AutoIncrement tbps={totalBiomassPerSecond} teps={totalEnergyPerSecond} />
