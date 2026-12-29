@@ -3,8 +3,9 @@ import { useBioStore } from "./store.js"
 import { AutoIncrementByOrganisms } from './gameplay/autoincrement.js'
 import { OrganismList } from './gameplay/organisms.js'
 import { TraitList } from './gameplay/traits.js'
-import { Biomass, Polymerization, Energy } from './gameplay/biomass.js'
+import { Hud, Polymerization } from './gameplay/biomass.js'
 import { Events } from './gameplay/events.js'
+import { DnaIcon } from './gameplay/icons.js'
 
 function App() {
   const evolvedTraits = useBioStore(s => s.evolvedTraits)
@@ -14,22 +15,24 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
-        BIO CLICKER
+        <div className="App-brand">
+          <DnaIcon className="App-logoIcon" />
+          <h1 className="App-title">BIO CLICKER</h1>
+        </div>
       </header>
       <div className="Game">
         <div className="Left">
           <OrganismList/>
         </div>
         <div className="Center">
-          <div className="CenterEvents">
-            <Events/>
+          <div className="CenterStage">
+            <div className="CenterEvents">
+              <Events/>
+            </div>
+            <Hud showEnergy={carbohydrateEvolved} />
           </div>
-          <Biomass/>
-          <Polymerization/>
-          <div className="CenterEnergy">
-            {carbohydrateEvolved &&
-              <Energy/>
-            }
+          <div className="CenterClicker">
+            <Polymerization/>
           </div>
         </div>
         <div className="Right">
@@ -42,3 +45,4 @@ function App() {
 }
 
 export default App;
+
