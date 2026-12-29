@@ -1,5 +1,140 @@
+import { useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import { useBioStore } from "../store.js"
 import { BiomassIcon, EnergyIcon, assetPath, formatGameNumber } from "./icons.js"
+
+const PREVIEW_SIZE = 200
+const HOLD_MS = 450
+const HOLD_MOVE_PX = 12
+
+function previewPosition(anchorRect) {
+  const margin = 12
+  const touchPreview = window.matchMedia("(hover: none), (pointer: coarse)").matches
+  if (touchPreview) {
+    return {
+      left: Math.max(margin, (window.innerWidth - PREVIEW_SIZE) / 2),
+      top: Math.max(margin, (window.innerHeight - PREVIEW_SIZE) / 2),
+    }
+  }
+
+  let left = anchorRect.right + margin
+  if (left + PREVIEW_SIZE > window.innerWidth - margin) {
+    left = anchorRect.left - PREVIEW_SIZE - margin
+  }
+  left = Math.min(Math.max(margin, left), window.innerWidth - PREVIEW_SIZE - margin)
+
+  let top = anchorRect.top + anchorRect.height / 2 - PREVIEW_SIZE / 2
+  top = Math.min(Math.max(margin, top), window.innerHeight - PREVIEW_SIZE - margin)
+  return { left, top }
+}
+
+function SpeciesPortrait({ organism }) {
+  const portraitRef = useRef(null)
+  const holdTimerRef = useRef(null)
+  const holdOriginRef = useRef(null)
+  const [preview, setPreview] = useState(null)
+  const hasImage = hasSpeciesImage(organism.imagePath)
+
+  const clearHold = () => {
+    if (holdTimerRef.current) {
+      clearTimeout(holdTimerRef.current)
+      holdTimerRef.current = null
+    }
+    holdOriginRef.current = null
+  }
+
+  const hidePreview = () => {
+    clearHold()
+    setPreview(null)
+  }
+
+  const showPreview = () => {
+    if (!hasImage || !portraitRef.current) {
+      return
+    }
+    const rect = portraitRef.current.getBoundingClientRect()
+    setPreview({
+      src: assetPath(organism.imagePath),
+      name: organism.name,
+      ...previewPosition(rect),
+    })
+  }
+
+  useEffect(() => {
+    return () => clearHold()
+  }, [])
+
+  return (
+    <>
+      <div
+        ref={portraitRef}
+        className={`OrganismPortrait ${hasImage ? "OrganismPortraitPreviewable" : ""}`}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") {
+            showPreview()
+          }
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType === "mouse") {
+            hidePreview()
+          }
+        }}
+        onPointerDown={(event) => {
+          if (!hasImage || event.pointerType === "mouse") {
+            return
+          }
+          holdOriginRef.current = { x: event.clientX, y: event.clientY }
+          event.currentTarget.setPointerCapture(event.pointerId)
+          holdTimerRef.current = setTimeout(showPreview, HOLD_MS)
+        }}
+        onPointerMove={(event) => {
+          if (!holdOriginRef.current) {
+            return
+          }
+          const dx = event.clientX - holdOriginRef.current.x
+          const dy = event.clientY - holdOriginRef.current.y
+          if (Math.hypot(dx, dy) > HOLD_MOVE_PX) {
+            hidePreview()
+          }
+        }}
+        onPointerUp={(event) => {
+          if (event.pointerType !== "mouse") {
+            hidePreview()
+          }
+        }}
+        onPointerCancel={(event) => {
+          if (event.pointerType !== "mouse") {
+            hidePreview()
+          }
+        }}
+        onContextMenu={(event) => {
+          if (hasImage) {
+            event.preventDefault()
+          }
+        }}
+      >
+        {hasImage ?
+          <img src={assetPath(organism.imagePath)} alt={organism.name} draggable="false" />
+          :
+          <span className="OrganismPortraitFallback">{organism.name.slice(0, 1)}</span>
+        }
+      </div>
+      {preview &&
+        createPortal(
+          <div
+            className="SpeciesImagePreview"
+            style={{ left: preview.left, top: preview.top }}
+            role="img"
+            aria-label={preview.name}
+          >
+            <img src={preview.src} alt="" />
+          </div>,
+          document.body
+        )
+      }
+    </>
+  )
+}
 
 export function DisableEvolution(requirement) {
     const evolvedTraits = useBioStore(s => s.evolvedTraits)
@@ -45,13 +180,7 @@ export function OrganismList() {
                 <div key={i}
                 title={organism.text}
                 className="Organism">
-                  <div className="OrganismPortrait">
-                    {hasSpeciesImage(organism.imagePath) ?
-                      <img src={assetPath(organism.imagePath)} alt={organism.name} />
-                      :
-                      <span className="OrganismPortraitFallback">{organism.name.slice(0, 1)}</span>
-                    }
-                  </div>
+                  <SpeciesPortrait organism={organism} />
                   <div className="OrganismInfo">
                     <div className="OrganismHeading">
                       <span className="OrganismName">{organism.name}</span>
