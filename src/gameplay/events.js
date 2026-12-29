@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react"
 import { useBioStore } from "../store.js"
+import { isTouchPreview } from "./touchPreview.js"
 
 function fitTextToBox(element) {
   if (!element) {
@@ -40,6 +41,11 @@ export function Events() {
       <div
         ref={descriptionRef}
         onMouseEnter={() => { actions.changeTraitDescription(false, 0) }}
+        onClick={() => {
+          if (isTouchPreview()) {
+            actions.changeTraitDescription(false, 0)
+          }
+        }}
         className="TraitDescription CurrentEvent">
         {traitDescription.hover ?
           <>
@@ -61,7 +67,7 @@ export function Events() {
           <>
             <div>Current Event:</div>
             <div>{event.text}</div>
-            <div>{event.description}</div>
+            <div className="EventDescription">{event.description}</div>
           </>
         }
       </div>
