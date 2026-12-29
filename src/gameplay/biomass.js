@@ -20,8 +20,8 @@ function createClickParticles(count) {
 export function Biomass() {
     const biomass = useBioStore(s => s.biomass);
     return (
-        <div>
-            <div className="ColumnTitle">Current Biomass:</div>
+        <div className="BiomassBlock">
+            <div className="ColumnTitle">Biomass🧪:</div>
             <div className="ColumnTitle">{biomass}</div>
         </div>
     )
@@ -32,6 +32,7 @@ export function Polymerization() {
     const evolvedTraits = useBioStore(s => s.evolvedTraits)
     const event = useBioStore(s => s.event)
     const [particles, setParticles] = useState([])
+    const [floaters, setFloaters] = useState([])
     let biomassPerClick = 1;
     evolvedTraits.forEach(trait => {
         biomassPerClick *= trait.multiplier;
@@ -45,11 +46,22 @@ export function Polymerization() {
             ...current,
             ...createClickParticles(particleCountForClick(biomassPerClick)),
         ])
+        setFloaters(current => [
+            ...current,
+            {
+                id: `${Date.now()}-${Math.random()}`,
+                amount: biomassPerClick,
+                dx: Math.round((Math.random() - 0.5) * 28),
+            },
+        ])
     }
     return (
         <div className = "Polymerization">
             <button className="PolymerizationButton" onClick={handlePolymerize}>
-                <img src="graphics/organic.png" alt="organic molecule" width="100" height="100"/>
+                <span className="PolymerizationIcon" aria-hidden="true">🧪</span>
+                <span className="PolymerizationLabel">
+                    Polymerization
+                </span>
             </button>
             {particles.map(particle => (
                 <img
@@ -66,8 +78,18 @@ export function Polymerization() {
                     }}
                 />
             ))}
-            Polymerization <br/>
-            + {biomassPerClick} per click
+            {floaters.map(floater => (
+                <span
+                    key={floater.id}
+                    className="ClickFloater"
+                    style={{ "--dx": `${floater.dx}px` }}
+                    onAnimationEnd={() => {
+                        setFloaters(current => current.filter(item => item.id !== floater.id))
+                    }}
+                >
+                    + {floater.amount}
+                </span>
+            ))}
         </div>
     );
 }
@@ -76,7 +98,7 @@ export function Energy() {
     const energy = useBioStore(s => s.energy);
     return (
         <div>
-            <div className="ColumnTitle">Current Energy:</div>
+            <div className="ColumnTitle">Energy⚡:</div>
             <div className="ColumnTitle">{energy}</div>
         </div>
     )
