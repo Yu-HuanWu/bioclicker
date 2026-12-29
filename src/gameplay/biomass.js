@@ -1,5 +1,7 @@
 import { useState } from "react"
 import { useBioStore } from "../store.js"
+import { computeProductionRates } from "./autoincrement.js"
+import { BiomassIcon, EnergyIcon, PolymerizeTubeIcon, formatGameNumber } from "./icons.js"
 
 function particleCountForClick(biomassPerClick) {
     return biomassPerClick > 8 ? 10 : biomassPerClick
@@ -17,12 +19,54 @@ function createClickParticles(count) {
     })
 }
 
+export function Hud({ showEnergy }) {
+    const biomass = useBioStore(s => s.biomass);
+    const energy = useBioStore(s => s.energy);
+    const event = useBioStore(s => s.event);
+    const evolvedTraits = useBioStore(s => s.evolvedTraits);
+    const organisms = useBioStore(s => s.organisms);
+    const evolvedSpecies = useBioStore(s => s.evolvedSpecies);
+    const { totalBiomassPerSecond, totalEnergyPerSecond } = computeProductionRates({
+        event,
+        evolvedTraits,
+        organisms,
+        evolvedSpecies,
+    })
+
+    return (
+        <div className={`HudBar ${showEnergy ? "HudBarSplit" : ""}`}>
+            <div className="HudStat">
+                <div className="HudIcon HudIconBiomass">
+                    <BiomassIcon />
+                </div>
+                <div className="HudCopy">
+                    <div className="HudLabel">Biomass</div>
+                    <div className="HudValue">{formatGameNumber(biomass)}</div>
+                    <div className="HudRate">+{formatGameNumber(totalBiomassPerSecond)} per second</div>
+                </div>
+            </div>
+            {showEnergy &&
+                <div className="HudStat">
+                    <div className="HudIcon HudIconEnergy">
+                        <EnergyIcon />
+                    </div>
+                    <div className="HudCopy">
+                        <div className="HudLabel">Energy</div>
+                        <div className="HudValue HudValueEnergy">{formatGameNumber(energy)}</div>
+                        <div className={`HudRate ${totalEnergyPerSecond === 0 ? "HudRateMuted" : ""}`}>+{formatGameNumber(totalEnergyPerSecond)} per second</div>
+                    </div>
+                </div>
+            }
+        </div>
+    )
+}
+
 export function Biomass() {
     const biomass = useBioStore(s => s.biomass);
     return (
         <div className="BiomassBlock">
-            <div className="ColumnTitle">Biomass🧪:</div>
-            <div className="ColumnTitle">{biomass}</div>
+            <div className="ColumnTitle">Biomass:</div>
+            <div className="ColumnTitle">{formatGameNumber(biomass)}</div>
         </div>
     )
 }
@@ -40,8 +84,13 @@ export function Polymerization() {
     if (event.name === "Cosmic Radiation") {
         biomassPerClick *= 2;
     }
-    const handlePolymerize = () => {
+    const handlePolymerize = (clickEvent) => {
         actions.changeBiomass(biomassPerClick)
+        const container = clickEvent.currentTarget.closest(".Polymerization")
+        const rect = container.getBoundingClientRect()
+        const usedPointer = clickEvent.detail > 0
+        const clickX = usedPointer ? clickEvent.clientX : rect.left + rect.width / 2
+        const clickY = usedPointer ? clickEvent.clientY : rect.top + rect.height / 2
         setParticles(current => [
             ...current,
             ...createClickParticles(particleCountForClick(biomassPerClick)),
@@ -51,6 +100,8 @@ export function Polymerization() {
             {
                 id: `${Date.now()}-${Math.random()}`,
                 amount: biomassPerClick,
+                x: clickX - rect.left,
+                y: clickY - rect.top,
                 dx: Math.round((Math.random() - 0.5) * 28),
             },
         ])
@@ -58,16 +109,20 @@ export function Polymerization() {
     return (
         <div className = "Polymerization">
             <button className="PolymerizationButton" onClick={handlePolymerize}>
-                <span className="PolymerizationIcon" aria-hidden="true">🧪</span>
-                <span className="PolymerizationLabel">
-                    Polymerization
+                <PolymerizeTubeIcon className="PolymerizationIcon" />
+                <span className="PolymerizationCopy">
+                    <span className="PolymerizationLabel">Polymerization</span>
+                    <span className="PolymerizationHint">
+                        Tap to synthesize
+                        <span className="PolymerizationPower">+{formatGameNumber(biomassPerClick)}/tap</span>
+                    </span>
                 </span>
             </button>
             {particles.map(particle => (
                 <img
                     key={particle.id}
                     className="ClickParticle"
-                    src="graphics/organic.png"
+                    src={`${process.env.PUBLIC_URL}/graphics/organic.png`}
                     alt=""
                     style={{
                         "--dx": `${particle.dx}px`,
@@ -82,7 +137,11 @@ export function Polymerization() {
                 <span
                     key={floater.id}
                     className="ClickFloater"
-                    style={{ "--dx": `${floater.dx}px` }}
+                    style={{
+                        "--x": `${floater.x}px`,
+                        "--y": `${floater.y}px`,
+                        "--dx": `${floater.dx}px`,
+                    }}
                     onAnimationEnd={() => {
                         setFloaters(current => current.filter(item => item.id !== floater.id))
                     }}
@@ -98,8 +157,8 @@ export function Energy() {
     const energy = useBioStore(s => s.energy);
     return (
         <div>
-            <div className="ColumnTitle">Energy⚡:</div>
-            <div className="ColumnTitle">{energy}</div>
+            <div className="ColumnTitle">Energy:</div>
+            <div className="ColumnTitle">{formatGameNumber(energy)}</div>
         </div>
     )
 }
