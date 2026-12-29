@@ -524,6 +524,36 @@
   image-rendering: pixelated;
 }
 
+.OrganismPortraitPreviewable {
+  cursor: zoom-in;
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.SpeciesImagePreview {
+  position: fixed;
+  z-index: 80;
+  width: 200px;
+  height: 200px;
+  padding: 12px;
+  box-sizing: border-box;
+  pointer-events: none;
+  background: #0f172a;
+  border: 2px solid var(--accent-cyan);
+  border-radius: 8px;
+  box-shadow:
+    0 0 24px rgba(34, 211, 238, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.06);
+}
+
+.SpeciesImagePreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
 .OrganismPortraitFallback {
   font-family: "Press Start 2P", monospace;
   color: #64748b;
