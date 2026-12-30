@@ -42,7 +42,7 @@ export function Hud({ showEnergy }) {
                 <div className="HudCopy">
                     <div className="HudLabel">Biomass</div>
                     <div className="HudValue">{formatGameNumber(biomass)}</div>
-                    <div className="HudRate">+{formatGameNumber(totalBiomassPerSecond)} per second</div>
+                    <div className={`HudRate ${totalBiomassPerSecond === 0 ? "HudRateMuted" : ""}`}>+{formatGameNumber(totalBiomassPerSecond)} per second</div>
                 </div>
             </div>
             {showEnergy &&
