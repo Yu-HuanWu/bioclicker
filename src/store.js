@@ -21,7 +21,7 @@ const getInitialOrganisms = () => ({
         },
         role: Role.Consumer,
         text: "sac of fat with gene",
-        imagePath: "graphics/protobiont.png",
+        imagePath: "graphics/Protobiont.png",
     },
     "Prokaryote": {
         bps: 5,
