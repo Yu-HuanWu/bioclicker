@@ -136,6 +136,16 @@ function SpeciesPortrait({ organism }) {
   )
 }
 
+function hasRequiredTraits(allTraits, requiredTrait) {
+    if (requiredTrait === 0) {
+        return true
+    }
+    if (Array.isArray(requiredTrait)) {
+        return requiredTrait.every(trait => allTraits.includes(trait))
+    }
+    return allTraits.includes(requiredTrait)
+}
+
 export function DisableEvolution(requirement) {
     const evolvedTraits = useBioStore(s => s.evolvedTraits)
     const evolvedSpecies = useBioStore(s => s.evolvedSpecies)
@@ -147,7 +157,7 @@ export function DisableEvolution(requirement) {
     Object.keys(evolvedSpecies).forEach(speciesName => {
       allSpecies.push(speciesName)
     })
-    if ((allTraits.includes(requirement.trait) || requirement.trait === 0) && (allSpecies.includes(requirement.species) || requirement.species === 0)) {
+    if (hasRequiredTraits(allTraits, requirement.trait) && (allSpecies.includes(requirement.species) || requirement.species === 0)) {
         return false
     }
     return true
