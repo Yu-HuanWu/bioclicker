@@ -340,7 +340,7 @@ const getInitialTraits = () => ({
         biomassCost: 10,
         energyCost: 0,
         name: "Carbohydrate",
-        text: "Unlock Energy and RNA",
+        text: "Required for Energy and RNA",
         require: {
             trait: 0,
             species: 0,
@@ -388,7 +388,7 @@ const getInitialTraits = () => ({
         biomassCost: 75,
         energyCost: 0,
         name: "DNA",
-        text: "Unlock Prokaryote",
+        text: "Required for Prokaryote",
         require: {
             trait: "RNA",
             species: 0,
@@ -412,7 +412,7 @@ const getInitialTraits = () => ({
         biomassCost: 300,
         energyCost: 0,
         name: "Photosynthesis",
-        text: "Unlock Cyanobacteria. X2 Biomass and Energy per tap!",
+        text: "Required for Cyanobacteria. X2 Biomass and Energy per tap!",
         require: {
             trait: "RNA",
             species: 0,
@@ -436,7 +436,7 @@ const getInitialTraits = () => ({
         biomassCost: 350,
         energyCost: 0,
         name: "Nucleus",
-        text: "Unlock Eukaryotes",
+        text: "Required for Eukaryotes",
         require: {
             trait: "DNA",
             species: "Prokaryote",
@@ -484,7 +484,7 @@ const getInitialTraits = () => ({
         biomassCost: 1500,
         energyCost: 50,
         name: "Multicellularity",
-        text: "Unlock Sponge",
+        text: "Required for Sponge",
         require: {
             trait: "Mitosis",
             species: "Eukaryote",
@@ -496,7 +496,7 @@ const getInitialTraits = () => ({
         biomassCost: 2000,
         energyCost: 500,
         name: "Differentiation",
-        text: "Unlock Jellyfish and Seaweed",
+        text: "Required for Jellyfish and Seaweed",
         require: {
             trait: "Multicellularity",
             species: "Sponge",
@@ -508,7 +508,7 @@ const getInitialTraits = () => ({
         biomassCost: 3500,
         energyCost: 1000,
         name: "Protostome",
-        text: "Unlock Nematode. X2 Biomass per tap!",
+        text: "Required for Nematode. X2 Biomass per tap!",
         require: {
             trait: "Multicellularity",
             species: "Jellyfish",
@@ -520,7 +520,7 @@ const getInitialTraits = () => ({
         biomassCost: 3500,
         energyCost: 1000,
         name: "Deuterostome",
-        text: "Unlock Starfish. X2 Biomass per tap!",
+        text: "Required for Starfish. X2 Biomass per tap!",
         require: {
             trait: "Multicellularity",
             species: "Jellyfish",
@@ -532,7 +532,7 @@ const getInitialTraits = () => ({
         biomassCost: 9000,
         energyCost: 2000,
         name: "Vertebrate",
-        text: "Unlock Lamprey",
+        text: "Required for Lamprey",
         require: {
             trait: "Deuterostome",
             species: "Jellyfish",
@@ -544,7 +544,7 @@ const getInitialTraits = () => ({
         biomassCost: 19000,
         energyCost: 4000,
         name: "Lung",
-        text: "Unlock Lungfish, X2 Energy per tap!",
+        text: "Required for Lungfish, X2 Energy per tap!",
         require: {
             trait: "Vertebrate",
             species: "Shark",
@@ -556,7 +556,7 @@ const getInitialTraits = () => ({
         biomassCost: 19000,
         energyCost: 20000,
         name: "Exoskeleton",
-        text: "Unlock Trilobite",
+        text: "Required for Trilobite",
         require: {
             trait: "Protostome",
             species: "Nematode",
@@ -568,7 +568,7 @@ const getInitialTraits = () => ({
         biomassCost: 39000,
         energyCost: 60000,
         name: "Carcinisation",
-        text: "Unlock crab-like creatures",
+        text: "Required for crab-like creatures",
         require: {
             trait: "Exoskeleton",
             species: "Trilobite",
@@ -580,7 +580,7 @@ const getInitialTraits = () => ({
         biomassCost: 39000,
         energyCost: 60000,
         name: "Chelicerae",
-        text: "Unlock Spider",
+        text: "Required for Spider",
         require: {
             trait: "Exoskeleton",
             species: "Trilobite",
@@ -592,7 +592,7 @@ const getInitialTraits = () => ({
         biomassCost: 39000,
         energyCost: 60000,
         name: "Tetrapod Limbs",
-        text: "Unlock Platypus",
+        text: "Required for Platypus",
         require: {
             trait: "Lung",
             species: "Lungfish",
@@ -604,7 +604,7 @@ const getInitialTraits = () => ({
         biomassCost: 39000,
         energyCost: 60000,
         name: "Stratum Corneum",
-        text: "Unlock Frog and Newt",
+        text: "Required for Frog and Newt",
         require: {
             trait: "Tetrapod Limbs",
             species: "Lungfish",
