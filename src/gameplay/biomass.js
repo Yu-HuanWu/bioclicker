@@ -79,7 +79,7 @@ export function Polymerization() {
     const [floaters, setFloaters] = useState([])
     let biomassPerClick = 1;
     evolvedTraits.forEach(trait => {
-        biomassPerClick *= trait.multiplier;
+        biomassPerClick *= trait.biomassMultiplier;
     })
     if (event.name === "Cosmic Radiation") {
         biomassPerClick *= 2;
@@ -137,6 +137,88 @@ export function Polymerization() {
                 <span
                     key={floater.id}
                     className="ClickFloater"
+                    style={{
+                        "--x": `${floater.x}px`,
+                        "--y": `${floater.y}px`,
+                        "--dx": `${floater.dx}px`,
+                    }}
+                    onAnimationEnd={() => {
+                        setFloaters(current => current.filter(item => item.id !== floater.id))
+                    }}
+                >
+                    + {floater.amount}
+                </span>
+            ))}
+        </div>
+    );
+}
+
+export function Phosphorylation() {
+    const actions = useBioStore(s => s.actions);
+    const evolvedTraits = useBioStore(s => s.evolvedTraits)
+    const event = useBioStore(s => s.event)
+    const [particles, setParticles] = useState([])
+    const [floaters, setFloaters] = useState([])
+    let energyPerClick = 1;
+    evolvedTraits.forEach(trait => {
+        energyPerClick *= trait.energyMultiplier || 1;
+    })
+    if (event.name === "Cosmic Radiation") {
+        energyPerClick *= 2;
+    }
+    const handlePhosphorylate = (clickEvent) => {
+        actions.changeEnergy(energyPerClick)
+        const container = clickEvent.currentTarget.closest(".Phosphorylation")
+        const rect = container.getBoundingClientRect()
+        const usedPointer = clickEvent.detail > 0
+        const clickX = usedPointer ? clickEvent.clientX : rect.left + rect.width / 2
+        const clickY = usedPointer ? clickEvent.clientY : rect.top + rect.height / 2
+        setParticles(current => [
+            ...current,
+            ...createClickParticles(particleCountForClick(energyPerClick)),
+        ])
+        setFloaters(current => [
+            ...current,
+            {
+                id: `${Date.now()}-${Math.random()}`,
+                amount: energyPerClick,
+                x: clickX - rect.left,
+                y: clickY - rect.top,
+                dx: Math.round((Math.random() - 0.5) * 28),
+            },
+        ])
+    }
+    return (
+        <div className="Phosphorylation">
+            <button className="PhosphorylationButton" onClick={handlePhosphorylate}>
+                <EnergyIcon className="PhosphorylationIcon" />
+                <span className="PhosphorylationCopy">
+                    <span className="PhosphorylationLabel">Phosphorylation</span>
+                    <span className="PhosphorylationHint">
+                        Tap to charge ATP
+                        <span className="PhosphorylationPower">+{formatGameNumber(energyPerClick)}/tap</span>
+                    </span>
+                </span>
+            </button>
+            {particles.map(particle => (
+                <img
+                    key={particle.id}
+                    className="ClickParticle"
+                    src={`${process.env.PUBLIC_URL}/graphics/atp.png`}
+                    alt=""
+                    style={{
+                        "--dx": `${particle.dx}px`,
+                        "--dy": `${particle.dy}px`,
+                    }}
+                    onAnimationEnd={() => {
+                        setParticles(current => current.filter(item => item.id !== particle.id))
+                    }}
+                />
+            ))}
+            {floaters.map(floater => (
+                <span
+                    key={floater.id}
+                    className="ClickFloater ClickFloaterEnergy"
                     style={{
                         "--x": `${floater.x}px`,
                         "--y": `${floater.y}px`,
