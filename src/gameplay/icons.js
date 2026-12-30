@@ -121,6 +121,23 @@ function RnaIcon() {
   )
 }
 
+function LipidIcon() {
+  return (
+    <PixelSvg>
+      <rect x="6" y="2" width="4" height="1" fill="#67e8f9"/>
+      <rect x="5" y="3" width="6" height="4" fill="#22d3ee"/>
+      <rect x="6" y="3" width="2" height="2" fill="#a5f3fc"/>
+      <rect x="6" y="7" width="4" height="1" fill="#0891b2"/>
+      <rect x="5" y="8" width="2" height="2" fill="#fbbf24"/>
+      <rect x="6" y="10" width="2" height="2" fill="#f59e0b"/>
+      <rect x="5" y="12" width="2" height="2" fill="#fbbf24"/>
+      <rect x="9" y="8" width="2" height="2" fill="#fbbf24"/>
+      <rect x="10" y="10" width="2" height="2" fill="#f59e0b"/>
+      <rect x="11" y="12" width="2" height="2" fill="#fbbf24"/>
+    </PixelSvg>
+  )
+}
+
 function PhotosynthesisIcon() {
   return (
     <PixelSvg>
@@ -330,6 +347,7 @@ function StratumCorneumIcon() {
 const TRAIT_ICONS = {
   Carbohydrate: CarbohydrateIcon,
   Protein: ProteinIcon,
+  Lipid: LipidIcon,
   RNA: RnaIcon,
   DNA: DnaIcon,
   "Binary Fission": BinaryFissionIcon,
@@ -339,7 +357,7 @@ const TRAIT_ICONS = {
   Endosymbiosis: EndosymbiosisIcon,
   Mitosis: MitosisIcon,
   Meiosis: MeiosisIcon,
-  Multicelluarity: MulticellularityIcon,
+  Multicellularity: MulticellularityIcon,
   Differentiation: DifferentiationIcon,
   Protostome: ProtostomeIcon,
   Deuterostome: DeuterostomeIcon,

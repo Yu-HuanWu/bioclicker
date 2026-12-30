@@ -3,7 +3,7 @@ import { useBioStore } from "./store.js"
 import { AutoIncrementByOrganisms } from './gameplay/autoincrement.js'
 import { OrganismList } from './gameplay/organisms.js'
 import { TraitList } from './gameplay/traits.js'
-import { Hud, Polymerization } from './gameplay/biomass.js'
+import { Hud, Polymerization, Phosphorylation } from './gameplay/biomass.js'
 import { Events } from './gameplay/events.js'
 import { DnaIcon } from './gameplay/icons.js'
 
@@ -33,6 +33,9 @@ function App() {
           </div>
           <div className="CenterClicker">
             <Polymerization/>
+            {carbohydrateEvolved &&
+              <Phosphorylation/>
+            }
           </div>
         </div>
         <div className="Right">
@@ -45,4 +48,3 @@ function App() {
 }
 
 export default App;
-

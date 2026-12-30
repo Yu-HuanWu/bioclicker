@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react"
 import { useBioStore } from "../store.js"
 import { DisableEvolution } from "./organisms.js";
-import { TraitIcon, formatGameNumber } from "./icons.js";
+import { TraitIcon, BiomassIcon, EnergyIcon, formatGameNumber } from "./icons.js";
 
 function TraitName({ name }) {
   const nameRef = useRef(null)
@@ -50,9 +50,15 @@ function TraitCardBody({ trait, owned, affordable }) {
           <span className="TraitOwnedLabel">Owned</span>
           :
           <span className={`TraitPrice ${affordable ? "TraitPriceAffordable" : ""}`}>
-            {formatGameNumber(trait.biomassCost)}
+            <span className="TraitCostItem">
+              <span className="TraitBiomassIcon" aria-label="biomass"><BiomassIcon /></span>
+              {formatGameNumber(trait.biomassCost)}
+            </span>
             {trait.energyCost !== 0 &&
-              ` + ${formatGameNumber(trait.energyCost)}e`
+              <span className="TraitCostItem">
+                <span className="TraitEnergyIcon" aria-label="energy"><EnergyIcon /></span>
+                {formatGameNumber(trait.energyCost)}
+              </span>
             }
           </span>
         }
