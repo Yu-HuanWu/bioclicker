@@ -23,19 +23,19 @@ const getInitialOrganisms = () => ({
         text: "sac of fat with gene",
         imagePath: "graphics/Protobiont.png",
     },
-    "Prokaryote": {
+    "Methanogen": {
         bps: 5,
         eps: 0,
         biomassCost: 50,
         energyCost: 0,
-        name: "Prokaryote",
+        name: "Methanogen",
         require: {
             trait: ["DNA", "Carbohydrate", "Protein"],
             species: "Protobiont",
         },
         role: Role.Consumer,
         text: "no nucleus, no problem",
-        imagePath: "graphics/Prokaryote.png",
+        imagePath: "graphics/Methanogen.png",
     },
     "Cyanobacteria": {
         bps: 5,
@@ -45,25 +45,25 @@ const getInitialOrganisms = () => ({
         name: "Cyanobacteria",
         require: {
             trait: "Photosynthesis",
-            species: "Prokaryote",
+            species: "Methanogen",
         },
         role: Role.Producer,
         text: "more (sun) power to you",
         imagePath: "graphics/Cyanobacteria.png",
     },
-    "Eukaryote": {
+    "Amoeba": {
         bps: 10,
         eps: 0,
         biomassCost: 200,
         energyCost: 5,
-        name: "Eukaryote",
+        name: "Amoeba",
         require: {
             trait: "Nucleus",
-            species: "Prokaryote",
+            species: "Methanogen",
         },
         role: Role.Consumer,
         text: "mo nucleus, mo problem",
-        imagePath: "graphics/Eukaryote.png",
+        imagePath: "graphics/Amoeba.png",
     },
     "Yeast": {
         bps: 15,
@@ -73,7 +73,7 @@ const getInitialOrganisms = () => ({
         name: "Yeast",
         require: {
             trait: "Nucleus",
-            species: "Eukaryote",
+            species: "Amoeba",
         },
         role: Role.Consumer,
         text: "sun rises from the east, bread rises from the yeast",
@@ -87,7 +87,7 @@ const getInitialOrganisms = () => ({
         name: "Algae",
         require: {
             trait: "Photosynthesis",
-            species: "Eukaryote",
+            species: "Amoeba",
         },
         role: Role.Producer,
         text: "what's a producer's favorite math? Algae-bra",
@@ -101,7 +101,7 @@ const getInitialOrganisms = () => ({
         name: "Sponge",
         require: {
             trait: "Multicellularity",
-            species: "Eukaryote",
+            species: "Amoeba",
         },
         role: Role.Consumer,
         text: "are ya ready kids?",
@@ -147,7 +147,7 @@ const getInitialOrganisms = () => ({
         },
         role: Role.Consumer,
         text: "Is mayonnaise an instrument?",
-        imagePath: "",
+        imagePath: "graphics/Starfish.png",
     },
     "Nematode": {
         bps: 40,
@@ -161,21 +161,21 @@ const getInitialOrganisms = () => ({
         },
         role: Role.Consumer,
         text: "head, shoulder, nematode~",
-        imagePath: "",
+        imagePath: "graphics/Nematode.png",
     },
-    "Lamprey": {
+    "Coccosteus": {
         bps: 100,
         eps: 0,
         biomassCost: 8000,
         energyCost: 3000,
-        name: "Lamprey",
+        name: "Coccosteus",
         require: {
             trait: "Vertebrate",
             species: "Starfish",
         },
         role: Role.Consumer,
-        text: "nothing lame about lamprey!",
-        imagePath: "",
+        text: "I am coco for Coccosteus!",
+        imagePath: "graphics/Coccosteus.png",
     },
     "Shark": {
         bps: 500,
@@ -185,7 +185,7 @@ const getInitialOrganisms = () => ({
         name: "Shark",
         require: {
             trait: "Vertebrate",
-            species: "Lamprey",
+            species: "Coccosteus",
         },
         role: Role.Consumer,
         text: "prehistoric shark, doo doo doo~",
@@ -216,7 +216,7 @@ const getInitialOrganisms = () => ({
             species: "Nematode",
         },
         role: Role.Consumer,
-        text: "Not the first in the sea, but first to see.",
+        text: "Not the first in the sea, but one of the first to see.",
         imagePath: "",
     },
     "Crab": {
@@ -230,35 +230,7 @@ const getInitialOrganisms = () => ({
             species: "Trilobite",
         },
         role: Role.Consumer,
-        text: "(true) crab rave time~",
-        imagePath: "",
-    },
-    "Lobster": {
-        bps: 200,
-        eps: 0,
-        biomassCost: 3000,
-        energyCost: 4500,
-        name: "Lobster",
-        require: {
-            trait: "Exoskeleton",
-            species: "Trilobite",
-        },
-        role: Role.Consumer,
-        text: "Let's rock!",
-        imagePath: "",
-    },
-    "False Crab": {
-        bps: 200,
-        eps: 0,
-        biomassCost: 3000,
-        energyCost: 4500,
-        name: "False Crab",
-        require: {
-            trait: "Carcinisation",
-            species: "Lobster",
-        },
-        role: Role.Consumer,
-        text: "(fake) crab rave time~",
+        text: "Crab Rave~",
         imagePath: "",
     },
     "Spider": {
@@ -352,7 +324,7 @@ const getInitialTraits = () => ({
         biomassCost: 20,
         energyCost: 0,
         name: "Protein",
-        text: "Required for Prokaryote. X2 Biomass per tap!",
+        text: "Required for Methanogen. X2 Biomass per tap!",
         require: {
             trait: 0,
             species: 0,
@@ -388,7 +360,7 @@ const getInitialTraits = () => ({
         biomassCost: 75,
         energyCost: 0,
         name: "DNA",
-        text: "Required for Prokaryote",
+        text: "Required for Methanogen",
         require: {
             trait: "RNA",
             species: 0,
@@ -400,10 +372,10 @@ const getInitialTraits = () => ({
         biomassCost: 275,
         energyCost: 0,
         name: "Binary Fission",
-        text: "10% chance of getting double Prokaryote per reproduction. X2 Biomass per tap!",
+        text: "10% chance of getting double Methanogen per reproduction. X2 Biomass per tap!",
         require: {
             trait: "DNA",
-            species: "Prokaryote",
+            species: "Methanogen",
         },
     },
     "Photosynthesis": {
@@ -436,10 +408,10 @@ const getInitialTraits = () => ({
         biomassCost: 350,
         energyCost: 0,
         name: "Nucleus",
-        text: "Required for Eukaryotes",
+        text: "Required for Amoebas",
         require: {
             trait: "DNA",
-            species: "Prokaryote",
+            species: "Methanogen",
         },
     },
     "Endosymbiosis": {
@@ -448,10 +420,10 @@ const getInitialTraits = () => ({
         biomassCost: 400,
         energyCost: 0,
         name: "Endosymbiosis",
-        text: "For every Prokaryote reproduction, there is a 10% chance of an Eukaryote reproduction",
+        text: "For every Methanogen reproduction, there is a 10% chance of an Amoeba reproduction",
         require: {
             trait: "DNA",
-            species: "Prokaryote",
+            species: "Methanogen",
         },
     },
     "Mitosis": {
@@ -460,10 +432,10 @@ const getInitialTraits = () => ({
         biomassCost: 675,
         energyCost: 0,
         name: "Mitosis",
-        text: "10% chance of getting double Eukaryotes per asexual reproduction. X2 Biomass per tap!",
+        text: "10% chance of getting double Amoebas per asexual reproduction. X2 Biomass per tap!",
         require: {
             trait: "Nucleus",
-            species: "Eukaryote",
+            species: "Amoeba",
         },
     },
     "Meiosis": {
@@ -472,10 +444,10 @@ const getInitialTraits = () => ({
         biomassCost: 675,
         energyCost: 0,
         name: "Meiosis",
-        text: "10% chance of getting double Eukaryotes per sexual reproduction. X2 Biomass per tap!",
+        text: "X2 Biomass per tap!",
         require: {
             trait: "Nucleus",
-            species: "Seaweed",
+            species: "Amoeba",
         },
     },
     "Multicellularity": {
@@ -486,8 +458,8 @@ const getInitialTraits = () => ({
         name: "Multicellularity",
         text: "Required for Sponge",
         require: {
-            trait: "Mitosis",
-            species: "Eukaryote",
+            trait: ["Mitosis", "Meiosis"],
+            species: "Amoeba",
         },
     },
     "Differentiation": {
@@ -532,7 +504,7 @@ const getInitialTraits = () => ({
         biomassCost: 9000,
         energyCost: 2000,
         name: "Vertebrate",
-        text: "Required for Lamprey",
+        text: "Required for Coccosteus",
         require: {
             trait: "Deuterostome",
             species: "Jellyfish",
@@ -645,13 +617,13 @@ function evolvedTraitsAffectOrganism(organism, evolvedTraits) {
         allTraits.push(trait.name)
     })
 
-    if (organism.name === "Prokaryote" && allTraits.includes("Endosymbiosis")) {
+    if (organism.name === "Methanogen" && allTraits.includes("Endosymbiosis")) {
         return 1
     } else if (organism.role === Role.Producer && allTraits.includes("Respiration")) {
         return 2
-    } else if (organism.name === "Prokaryote" && allTraits.includes("Binary Fission")) {
+    } else if (organism.name === "Methanogen" && allTraits.includes("Binary Fission")) {
         return 3
-    } else if (organism.name === "Eukaryote" && allTraits.includes("Mitosis")) {
+    } else if (organism.name === "Amoeba" && allTraits.includes("Mitosis")) {
         return 4
     }
     return 0
@@ -721,10 +693,10 @@ export const useBioStore = create((set, get) => ({
                             newSpeciesState[organismName] = 1;
                         }
                         if (diceRoll(10)){
-                            if (newSpeciesState["Eukaryote"]) {
-                                newSpeciesState["Eukaryote"] += 1;
+                            if (newSpeciesState["Amoeba"]) {
+                                newSpeciesState["Amoeba"] += 1;
                             } else {
-                                newSpeciesState["Eukaryote"] = 1;
+                                newSpeciesState["Amoeba"] = 1;
                             }
                         }
                         return ({
