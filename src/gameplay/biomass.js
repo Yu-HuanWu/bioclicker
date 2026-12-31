@@ -1,7 +1,61 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useBioStore } from "../store.js"
 import { computeProductionRates } from "./autoincrement.js"
 import { BiomassIcon, EnergyIcon, PolymerizeTubeIcon, formatGameNumber } from "./icons.js"
+
+const REFUND_ANIMATION_MS = 900
+
+function useRefundCountUp(actualValue, refundAmount, eventKey) {
+    const valueRef = useRef(actualValue)
+    const [displayValue, setDisplayValue] = useState(actualValue)
+    const [animating, setAnimating] = useState(false)
+    const [trackedKey, setTrackedKey] = useState(eventKey)
+
+    valueRef.current = actualValue
+
+    if (eventKey !== trackedKey) {
+        setTrackedKey(eventKey)
+        if (eventKey && refundAmount) {
+            setDisplayValue(actualValue - refundAmount)
+            setAnimating(true)
+        } else {
+            setDisplayValue(actualValue)
+            setAnimating(false)
+        }
+    }
+
+    useEffect(() => {
+        if (!eventKey || !refundAmount) {
+            return
+        }
+
+        const start = performance.now()
+        let frameId = 0
+
+        const tick = (now) => {
+            const progress = Math.min(1, (now - start) / REFUND_ANIMATION_MS)
+            const remaining = refundAmount * (1 - progress)
+            setDisplayValue(valueRef.current - remaining)
+            if (progress < 1) {
+                frameId = requestAnimationFrame(tick)
+            } else {
+                setDisplayValue(valueRef.current)
+                setAnimating(false)
+            }
+        }
+
+        frameId = requestAnimationFrame(tick)
+        return () => cancelAnimationFrame(frameId)
+    }, [eventKey, refundAmount])
+
+    useEffect(() => {
+        if (!animating) {
+            setDisplayValue(actualValue)
+        }
+    }, [actualValue, animating])
+
+    return { displayValue, animating }
+}
 
 function particleCountForClick(biomassPerClick) {
     return biomassPerClick > 8 ? 10 : biomassPerClick
@@ -32,6 +86,10 @@ export function Hud({ showEnergy }) {
         organisms,
         evolvedSpecies,
     })
+    const biomassRefund = event.refund ? event.refund.biomass : 0
+    const energyRefund = event.refund ? event.refund.energy : 0
+    const biomassCount = useRefundCountUp(biomass, biomassRefund, event.eventKey)
+    const energyCount = useRefundCountUp(energy, showEnergy ? energyRefund : 0, event.eventKey)
 
     return (
         <div className={`HudBar ${showEnergy ? "HudBarSplit" : ""}`}>
@@ -41,7 +99,7 @@ export function Hud({ showEnergy }) {
                 </div>
                 <div className="HudCopy">
                     <div className="HudLabel">Biomass</div>
-                    <div className="HudValue">{formatGameNumber(biomass)}</div>
+                    <div className={`HudValue ${biomassCount.animating ? "HudValueRefund" : ""}`}>{formatGameNumber(biomassCount.displayValue)}</div>
                     <div className={`HudRate ${totalBiomassPerSecond === 0 ? "HudRateMuted" : ""}`}>+{formatGameNumber(totalBiomassPerSecond)} per second</div>
                 </div>
             </div>
@@ -52,7 +110,7 @@ export function Hud({ showEnergy }) {
                     </div>
                     <div className="HudCopy">
                         <div className="HudLabel">Energy</div>
-                        <div className="HudValue HudValueEnergy">{formatGameNumber(energy)}</div>
+                        <div className={`HudValue HudValueEnergy ${energyCount.animating ? "HudValueRefund HudValueRefundEnergy" : ""}`}>{formatGameNumber(energyCount.displayValue)}</div>
                         <div className={`HudRate ${totalEnergyPerSecond === 0 ? "HudRateMuted" : ""}`}>+{formatGameNumber(totalEnergyPerSecond)} per second</div>
                     </div>
                 </div>
