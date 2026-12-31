@@ -5,6 +5,7 @@ import { OrganismList } from './gameplay/organisms.js'
 import { TraitList } from './gameplay/traits.js'
 import { Hud, Polymerization, Phosphorylation } from './gameplay/biomass.js'
 import { Events } from './gameplay/events.js'
+import { EraButton, EraModal } from './gameplay/era.js'
 import { DnaIcon } from './gameplay/icons.js'
 
 function App() {
@@ -19,7 +20,9 @@ function App() {
           <DnaIcon className="App-logoIcon" />
           <h1 className="App-title">BIO CLICKER</h1>
         </div>
+        <EraButton />
       </header>
+      <EraModal />
       <div className="Game">
         <div className="Left">
           <OrganismList/>
