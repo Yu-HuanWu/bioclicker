@@ -154,7 +154,7 @@ const getInitialOrganisms = () => ({
         role: Role.Producer,
         era: Era.II,
         text: "low maintenance, high coverage",
-        imagePath: "",
+        imagePath: "graphics/Moss.png",
     },
     "Starfish": {
         bps: 40,
@@ -184,7 +184,7 @@ const getInitialOrganisms = () => ({
         role: Role.Producer,
         era: Era.II,
         text: "fronds with benefits",
-        imagePath: "",
+        imagePath: "graphics/Fern.png",
     },
     "Nematode": {
         bps: 40,
@@ -304,7 +304,7 @@ const getInitialOrganisms = () => ({
         role: Role.Producer,
         era: Era.II,
         text: "cone-fident about dry land",
-        imagePath: "",
+        imagePath: "graphics/Pine.png",
     },
     "Frog": {
         bps: 550,

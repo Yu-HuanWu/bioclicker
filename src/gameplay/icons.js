@@ -287,6 +287,72 @@ function DifferentiationIcon() {
   )
 }
 
+function WaxyCuticleIcon() {
+  return (
+    <PixelSvg>
+      <rect x="10" y="2" width="1" height="1" fill="#67e8f9"/>
+      <rect x="9" y="3" width="3" height="2" fill="#22d3ee"/>
+      <rect x="10" y="3" width="1" height="1" fill="#a5f3fc"/>
+      <rect x="10" y="5" width="1" height="1" fill="#0891b2"/>
+      <rect x="5" y="6" width="5" height="1" fill="#67e8f9"/>
+      <rect x="4" y="7" width="2" height="1" fill="#a5f3fc"/>
+      <rect x="6" y="7" width="6" height="1" fill="#34d399"/>
+      <rect x="3" y="8" width="10" height="1" fill="#34d399"/>
+      <rect x="3" y="9" width="10" height="1" fill="#10b981"/>
+      <rect x="5" y="9" width="5" height="1" fill="#6ee7b7"/>
+      <rect x="4" y="10" width="8" height="1" fill="#10b981"/>
+      <rect x="4" y="11" width="6" height="1" fill="#059669"/>
+      <rect x="5" y="12" width="3" height="1" fill="#059669"/>
+      <rect x="2" y="12" width="2" height="2" fill="#059669"/>
+    </PixelSvg>
+  )
+}
+
+function VascularTissueIcon() {
+  return (
+    <PixelSvg>
+      <rect x="4" y="1" width="8" height="1" fill="#34d399"/>
+      <rect x="3" y="2" width="2" height="12" fill="#10b981"/>
+      <rect x="3" y="3" width="1" height="10" fill="#34d399"/>
+      <rect x="11" y="2" width="2" height="12" fill="#10b981"/>
+      <rect x="12" y="3" width="1" height="10" fill="#059669"/>
+      <rect x="4" y="14" width="8" height="1" fill="#059669"/>
+      <rect x="5" y="2" width="6" height="12" fill="#0f2922"/>
+      <rect x="6" y="2" width="2" height="12" fill="#0891b2"/>
+      <rect x="6" y="3" width="2" height="2" fill="#22d3ee"/>
+      <rect x="6" y="3" width="1" height="1" fill="#a5f3fc"/>
+      <rect x="6" y="7" width="2" height="2" fill="#67e8f9"/>
+      <rect x="6" y="7" width="1" height="1" fill="#a5f3fc"/>
+      <rect x="6" y="11" width="2" height="2" fill="#22d3ee"/>
+      <rect x="9" y="2" width="2" height="12" fill="#d97706"/>
+      <rect x="9" y="5" width="2" height="2" fill="#fbbf24"/>
+      <rect x="9" y="9" width="2" height="2" fill="#fde68a"/>
+      <rect x="9" y="12" width="2" height="1" fill="#fbbf24"/>
+    </PixelSvg>
+  )
+}
+
+function SeedsIcon() {
+  return (
+    <PixelSvg>
+      <rect x="4" y="2" width="3" height="2" fill="#34d399"/>
+      <rect x="5" y="2" width="1" height="1" fill="#6ee7b7"/>
+      <rect x="9" y="2" width="3" height="2" fill="#34d399"/>
+      <rect x="10" y="2" width="1" height="1" fill="#6ee7b7"/>
+      <rect x="7" y="4" width="2" height="2" fill="#10b981"/>
+      <rect x="6" y="6" width="4" height="1" fill="#d97706"/>
+      <rect x="5" y="7" width="6" height="1" fill="#f59e0b"/>
+      <rect x="4" y="8" width="8" height="1" fill="#f59e0b"/>
+      <rect x="4" y="9" width="8" height="2" fill="#fbbf24"/>
+      <rect x="5" y="11" width="6" height="1" fill="#f59e0b"/>
+      <rect x="6" y="12" width="4" height="1" fill="#d97706"/>
+      <rect x="7" y="13" width="2" height="1" fill="#b45309"/>
+      <rect x="5" y="8" width="2" height="2" fill="#fde68a"/>
+      <rect x="8" y="9" width="2" height="2" fill="#d97706"/>
+    </PixelSvg>
+  )
+}
+
 function ProtostomeIcon() {
   return (
     <PixelSvg>
@@ -406,6 +472,9 @@ const TRAIT_ICONS = {
   Meiosis: MeiosisIcon,
   Multicellularity: MulticellularityIcon,
   Differentiation: DifferentiationIcon,
+  "Waxy Cuticle": WaxyCuticleIcon,
+  "Vascular Tissue": VascularTissueIcon,
+  Seeds: SeedsIcon,
   Protostome: ProtostomeIcon,
   Deuterostome: DeuterostomeIcon,
   Vertebrate: VertebrateIcon,
