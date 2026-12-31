@@ -414,7 +414,7 @@ const getInitialTraits = () => ({
         biomassCost: 200,
         energyCost: 300,
         name: "Respiration",
-        text: "Each new Producer gives energy worth 10% of its cost. X3 Energy per tap!",
+        text: "Each new Producer gives energy worth 10% of its energy cost. X3 Energy per tap!",
         require: {
             trait: "RNA",
             species: 0,
@@ -770,7 +770,7 @@ export const useBioStore = create((set, get) => ({
                         }
                         return ({
                             evolvedSpecies: newSpeciesState,
-                            energy: state.energy + Math.floor(organism.biomassCost * 0.1),
+                            energy: state.energy - energyCost + Math.floor(energyCost * 0.1),
                             ...eraAdvancePatch(state.currentEra, state.organisms, [organismName]),
                         })
                     })
