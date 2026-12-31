@@ -1,13 +1,10 @@
 import { create } from 'zustand';
+import { Era, Role, applyExtinction, eraAdvancePatch, getEventPool } from './gameplay/eras.js'
 
 const getInitialCounter = () => 0;
 const getInitialBiomass = () => 10000;
 const getInitialEnergy = () => 0;
-const Role = {
-    Producer: 1,
-    Consumer: 2,
-    Decomposer: 3,
-}
+const getInitialEra = () => Era.Zero;
 const getInitialOrganisms = () => ({
     "Protobiont": {
         bps: 1,
@@ -20,6 +17,7 @@ const getInitialOrganisms = () => ({
             species: 0,
         },
         role: Role.Consumer,
+        era: Era.Zero,
         text: "sac of fat with gene",
         imagePath: "graphics/Protobiont.png",
     },
@@ -34,6 +32,7 @@ const getInitialOrganisms = () => ({
             species: "Protobiont",
         },
         role: Role.Consumer,
+        era: Era.I,
         text: "no nucleus, no problem",
         imagePath: "graphics/Methanogen.png",
     },
@@ -48,6 +47,7 @@ const getInitialOrganisms = () => ({
             species: "Methanogen",
         },
         role: Role.Producer,
+        era: Era.I,
         text: "more (sun) power to you",
         imagePath: "graphics/Cyanobacteria.png",
     },
@@ -62,6 +62,7 @@ const getInitialOrganisms = () => ({
             species: "Methanogen",
         },
         role: Role.Consumer,
+        era: Era.I,
         text: "mo nucleus, mo problem",
         imagePath: "graphics/Amoeba.png",
     },
@@ -75,7 +76,8 @@ const getInitialOrganisms = () => ({
             trait: "Nucleus",
             species: "Amoeba",
         },
-        role: Role.Consumer,
+        role: Role.Decomposer,
+        era: Era.I,
         text: "sun rises from the east, bread rises from the yeast",
         imagePath: "graphics/Yeast.png",
     },
@@ -90,6 +92,7 @@ const getInitialOrganisms = () => ({
             species: "Amoeba",
         },
         role: Role.Producer,
+        era: Era.I,
         text: "what's a producer's favorite math? Algae-bra",
         imagePath: "graphics/Algae.png",
     },
@@ -104,6 +107,7 @@ const getInitialOrganisms = () => ({
             species: "Amoeba",
         },
         role: Role.Consumer,
+        era: Era.II,
         text: "are ya ready kids?",
         imagePath: "graphics/Sponge.png",
     },
@@ -118,6 +122,7 @@ const getInitialOrganisms = () => ({
             species: "Sponge",
         },
         role: Role.Consumer,
+        era: Era.II,
         text: "when will peanut butter fish evolve?",
         imagePath: "graphics/Jellyfish.png",
     },
@@ -132,6 +137,7 @@ const getInitialOrganisms = () => ({
             species: "Algae",
         },
         role: Role.Producer,
+        era: Era.II,
         text: "totally legal",
         imagePath: "graphics/Seaweed.png",
     },
@@ -146,6 +152,7 @@ const getInitialOrganisms = () => ({
             species: "Jellyfish",
         },
         role: Role.Consumer,
+        era: Era.II,
         text: "Is mayonnaise an instrument?",
         imagePath: "graphics/Starfish.png",
     },
@@ -160,6 +167,7 @@ const getInitialOrganisms = () => ({
             species: "Jellyfish",
         },
         role: Role.Consumer,
+        era: Era.II,
         text: "head, shoulder, nematode~",
         imagePath: "graphics/Nematode.png",
     },
@@ -174,6 +182,7 @@ const getInitialOrganisms = () => ({
             species: "Starfish",
         },
         role: Role.Consumer,
+        era: Era.II,
         text: "I am coco for Coccosteus!",
         imagePath: "graphics/Coccosteus.png",
     },
@@ -188,6 +197,7 @@ const getInitialOrganisms = () => ({
             species: "Coccosteus",
         },
         role: Role.Consumer,
+        era: Era.II,
         text: "prehistoric shark, doo doo doo~",
         imagePath: "",
     },
@@ -202,6 +212,7 @@ const getInitialOrganisms = () => ({
             species: "Shark",
         },
         role: Role.Consumer,
+        era: Era.II,
         text: "One small breath for fish, one giant breath for vertebrates.",
         imagePath: "",
     },
@@ -216,6 +227,7 @@ const getInitialOrganisms = () => ({
             species: "Nematode",
         },
         role: Role.Consumer,
+        era: Era.II,
         text: "Not the first in the sea, but one of the first to see.",
         imagePath: "",
     },
@@ -230,6 +242,7 @@ const getInitialOrganisms = () => ({
             species: "Trilobite",
         },
         role: Role.Consumer,
+        era: Era.II,
         text: "Crab Rave~",
         imagePath: "",
     },
@@ -244,6 +257,7 @@ const getInitialOrganisms = () => ({
             species: "Trilobite",
         },
         role: Role.Consumer,
+        era: Era.II,
         text: "There's nothing to fear except fear itself, and spider.",
         imagePath: " ",
     },
@@ -258,6 +272,7 @@ const getInitialOrganisms = () => ({
             species: "Lungfish",
         },
         role: Role.Consumer,
+        era: Era.II,
         text: "hello my baby, hello my darling.",
         imagePath: "",
     },
@@ -272,6 +287,7 @@ const getInitialOrganisms = () => ({
             species: "Lungfish",
         },
         role: Role.Consumer,
+        era: Era.II,
         text: "She turned me into a newt, but I got better.",
         imagePath: "",
     },
@@ -286,6 +302,7 @@ const getInitialOrganisms = () => ({
             species: "Lungfish",
         },
         role: Role.Consumer,
+        era: Era.II,
         text: "Natural's Frankenstein.",
         imagePath: "",
     },
@@ -300,6 +317,7 @@ const getInitialOrganisms = () => ({
             species: "",
         },
         role: Role.Consumer,
+        era: Era.II,
         text: " Frankenstein.",
         imagePath: "",
     },
@@ -584,31 +602,43 @@ const getInitialTraits = () => ({
     },
 });
 
-const allEvents = {
-    0: {
+const allEvents = [
+    {
         name: "Cosmic Radiation",
         text: "A burst of cosmic radiation detected!",
         description: "Double biomass and energy per tap!",
         imagePath: "graphics/cosmic_radiation.png",
+        tone: "good",
     },
-    1: {
-        name: "Ice Age",
+    {
+        name: "Blotted out sky",
         text: "Ash clouds hide the sun. Brr~",
-        description: "All organisms ceased biomass and energy production.",
-        imagePath: "graphics/ice_age.png",
+        description: "All Producers cease biomass and energy production.",
+        imagePath: "graphics/ash_cloud.png",
+        tone: "bad",
     },
-    2: {
-        name: "Sunny",
+    {
+        name: "Clear Sky",
         text: "Clear skies, steady sunshine.",
         description: "All producers double their biomass and energy production.",
-        imagePath: "graphics/sunny.png",
+        imagePath: "graphics/clear_sky.png",
+        tone: "good",
     },
-    3: {
-        name: "Sunny",
-        text: "Clear skies, steady sunshine.",
-        description: "All producers double their biomass and energy production.",
-        imagePath: "graphics/sunny.png",
+    {
+        name: "Acid Rain",
+        text: "Sulfuric acid rain.",
+        description: "Reproduction cost +20%.",
+        imagePath: "graphics/acid_rain.png",
+        tone: "bad",
     },
+]
+
+export function getReproductionCosts(organism, event) {
+    const multiplier = event && event.name === "Acid Rain" ? 1.2 : 1
+    return {
+        biomassCost: Math.floor(organism.biomassCost * multiplier),
+        energyCost: Math.floor(organism.energyCost * multiplier),
+    }
 }
 
 function evolvedTraitsAffectOrganism(organism, evolvedTraits) {
@@ -643,16 +673,27 @@ export const useBioStore = create((set, get) => ({
     traitDescription: {"hover": false, "trait": 0},
     evolvedSpecies: {},
     evolvedTraits: [],
+    currentEra: getInitialEra(),
+    eraModalOpen: false,
+    eraModalEntering: false,
     actions: {
         increaseCounter() {
-            const { counter } = get();
+            const { counter, currentEra } = get();
             if (counter >= 10) {
-                const currEvent = allEvents[Math.floor(Math.random() * 3)];
+                const eventPool = getEventPool(allEvents, currentEra);
+                const currEvent = eventPool[Math.floor(Math.random() * eventPool.length)];
 
-                set(()=> ({ 
-                    counter: 0, 
-                    event: currEvent 
-                }))
+                if (currEvent.extinction) {
+                    set(state => ({
+                        counter: 0,
+                        ...applyExtinction(state, currEvent),
+                    }))
+                } else {
+                    set(()=> ({ 
+                        counter: 0, 
+                        event: currEvent 
+                    }))
+                }
             } else {
                 set(state => ({
                     counter: state.counter + 1
@@ -664,8 +705,17 @@ export const useBioStore = create((set, get) => ({
                 biomass: getInitialBiomass(),
                 organisms: getInitialOrganisms(),
                 evolvedSpecies: {},
-                evolvedTraits: []
+                evolvedTraits: [],
+                currentEra: getInitialEra(),
+                eraModalOpen: false,
+                eraModalEntering: false,
             });
+        },
+        openEraModal() {
+            set({ eraModalOpen: true, eraModalEntering: false });
+        },
+        closeEraModal() {
+            set({ eraModalOpen: false, eraModalEntering: false });
         },
         changeBiomass(amount = 1) {
             set(state => ({ biomass: state.biomass + amount }));
@@ -677,14 +727,15 @@ export const useBioStore = create((set, get) => ({
             set(() => ({ traitDescription: { "hover": bool, "trait": traitName }}))
         },
         speciesEvolution(organismName) {
-            const { organisms, actions, evolvedTraits } = get();
+            const { organisms, actions, evolvedTraits, event } = get();
             const organism = organisms[organismName];
+            const { biomassCost, energyCost } = getReproductionCosts(organism, event);
             const evolvedTraitsAffectingOrganism = evolvedTraitsAffectOrganism(organism, evolvedTraits)
 
             switch (evolvedTraitsAffectingOrganism) {
                 case 1:
                     // endosymbiosis effect: 
-                    actions.changeBiomass(-organism.biomassCost);
+                    actions.changeBiomass(-biomassCost);
                     set(state => {
                         const newSpeciesState = state.evolvedSpecies;
                         if (newSpeciesState[organismName] ) {
@@ -692,21 +743,24 @@ export const useBioStore = create((set, get) => ({
                         } else {
                             newSpeciesState[organismName] = 1;
                         }
+                        const addedSpecies = [organismName]
                         if (diceRoll(10)){
                             if (newSpeciesState["Amoeba"]) {
                                 newSpeciesState["Amoeba"] += 1;
                             } else {
                                 newSpeciesState["Amoeba"] = 1;
                             }
+                            addedSpecies.push("Amoeba")
                         }
                         return ({
-                            evolvedSpecies: newSpeciesState
+                            evolvedSpecies: newSpeciesState,
+                            ...eraAdvancePatch(state.currentEra, state.organisms, addedSpecies),
                         })
                     });
                     break;
                 case 2:
                     // Respiration
-                    actions.changeBiomass(-organism.biomassCost);
+                    actions.changeBiomass(-biomassCost);
                     set(state => {
                         const newSpeciesState = state.evolvedSpecies;
                         if (newSpeciesState[organismName]) {
@@ -716,13 +770,14 @@ export const useBioStore = create((set, get) => ({
                         }
                         return ({
                             evolvedSpecies: newSpeciesState,
-                            energy: state.energy + Math.floor(organism.biomassCost * 0.1)
+                            energy: state.energy + Math.floor(organism.biomassCost * 0.1),
+                            ...eraAdvancePatch(state.currentEra, state.organisms, [organismName]),
                         })
                     })
                     break;
                 case 3:
                     // Binary Fission
-                    actions.changeBiomass(-organism.biomassCost);
+                    actions.changeBiomass(-biomassCost);
                     set(state => {
                         const newSpeciesState = state.evolvedSpecies;
                         if (newSpeciesState[organismName]) {
@@ -734,13 +789,14 @@ export const useBioStore = create((set, get) => ({
                             newSpeciesState[organismName] += 1;
                         }
                         return ({
-                            evolvedSpecies: newSpeciesState
+                            evolvedSpecies: newSpeciesState,
+                            ...eraAdvancePatch(state.currentEra, state.organisms, [organismName]),
                         })
                     })
                     break;
                 case 4:
                     // Mitosis
-                    actions.changeBiomass(-organism.biomassCost);
+                    actions.changeBiomass(-biomassCost);
                     set(state => {
                         const newSpeciesState = state.evolvedSpecies;
                         if (newSpeciesState[organismName]) {
@@ -752,7 +808,8 @@ export const useBioStore = create((set, get) => ({
                             newSpeciesState[organismName] += 1;
                         }
                         return ({
-                            evolvedSpecies: newSpeciesState
+                            evolvedSpecies: newSpeciesState,
+                            ...eraAdvancePatch(state.currentEra, state.organisms, [organismName]),
                         })
                     })
                     break;
@@ -760,8 +817,8 @@ export const useBioStore = create((set, get) => ({
                 //     // code block
                 //     break;
                 default:
-                    actions.changeBiomass(-organism.biomassCost);
-                    actions.changeEnergy(-organism.energyCost);
+                    actions.changeBiomass(-biomassCost);
+                    actions.changeEnergy(-energyCost);
                     set(state => {
                         const newSpeciesState = state.evolvedSpecies;
                         if (newSpeciesState[organismName]) {
@@ -770,7 +827,8 @@ export const useBioStore = create((set, get) => ({
                             newSpeciesState[organismName] = 1;
                         }
                         return ({
-                            evolvedSpecies: newSpeciesState
+                            evolvedSpecies: newSpeciesState,
+                            ...eraAdvancePatch(state.currentEra, state.organisms, [organismName]),
                         })
                     })
             }
