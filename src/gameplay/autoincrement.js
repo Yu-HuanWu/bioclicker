@@ -44,10 +44,10 @@ export function computeProductionRates({ event, evolvedTraits, organisms, evolve
     let totalEnergyPerSecond = 0;
 
     Object.keys(evolvedSpecies).forEach(organismName => {
-        if (event.name === "Ice Age") {
-            totalBiomassPerSecond = 0;
-            totalEnergyPerSecond = 0;
-        } else if (event.name === "Sunny" && organisms[organismName].role === 1) {
+        if (event.name === "Blotted out sky" && organisms[organismName].role === 1) {
+            return;
+        }
+        if (event.name === "Clear Sky" && organisms[organismName].role === 1) {
             totalBiomassPerSecond += ((organisms[organismName].bps * evolvedSpecies[organismName]) *2);
             if (carbohydrateEvolved) {
                 totalEnergyPerSecond += ((organisms[organismName].eps * evolvedSpecies[organismName]) *2);

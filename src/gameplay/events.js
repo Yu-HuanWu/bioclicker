@@ -1,6 +1,29 @@
 import { useLayoutEffect, useRef } from "react"
 import { useBioStore } from "../store.js"
-import { SparkleIcon, assetPath } from "./icons.js"
+import { ArrowDownIcon, ArrowUpIcon, SkullIcon, SparkleIcon, assetPath } from "./icons.js"
+
+function eventTone(event) {
+  if (event.tone) {
+    return event.tone
+  }
+  if (event.extinction) {
+    return "extinction"
+  }
+  return ""
+}
+
+function EventBannerIcon({ tone }) {
+  if (tone === "extinction") {
+    return <SkullIcon />
+  }
+  if (tone === "good") {
+    return <ArrowUpIcon />
+  }
+  if (tone === "bad") {
+    return <ArrowDownIcon />
+  }
+  return <SparkleIcon />
+}
 
 function fitTextToBox(element) {
   if (!element) {
@@ -21,6 +44,7 @@ function fitTextToBox(element) {
 export function Events() {
   const descriptionRef = useRef(null)
   const event = useBioStore(s => s.event)
+  const tone = eventTone(event)
 
   useLayoutEffect(() => {
     fitTextToBox(descriptionRef.current)
@@ -33,9 +57,9 @@ export function Events() {
     <div className="EventPanel">
       <div
         ref={descriptionRef}
-        className="TraitDescription CurrentEvent">
+        className={`TraitDescription CurrentEvent ${tone ? `CurrentEvent-${tone}` : ""}`}>
         <div className="EventBannerIcon">
-          <SparkleIcon />
+          <EventBannerIcon tone={tone} />
         </div>
         <div className="EventBannerCopy">
           <div className="EventBannerTitle">{event.text || "Awaiting Event"}</div>

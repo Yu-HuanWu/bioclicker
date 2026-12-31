@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
-import { useBioStore } from "../store.js"
+import { getReproductionCosts, useBioStore } from "../store.js"
 import { BiomassIcon, EnergyIcon, assetPath, formatGameNumber } from "./icons.js"
 
 const PREVIEW_SIZE = 200
@@ -172,6 +172,7 @@ export function OrganismList() {
   const energy = useBioStore(s => s.energy);
   const organisms = useBioStore(s => s.organisms);
   const evolvedSpecies = useBioStore(s => s.evolvedSpecies);
+  const event = useBioStore(s => s.event);
   const actions = useBioStore(s => s.actions);
 
   return (
@@ -183,6 +184,7 @@ export function OrganismList() {
           .map((organism, i) => {
             let evolutionDisabled = DisableEvolution(organism.require)
             const organismCount = evolvedSpecies[organism.name]
+            const { biomassCost, energyCost } = getReproductionCosts(organism, event)
             if (evolutionDisabled && organismCount === undefined) {
               return null
             } else {
@@ -214,19 +216,19 @@ export function OrganismList() {
                       <span className="OrganismCost">
                         Cost:
                         <span className="OrganismBiomassIcon" aria-label="biomass"><BiomassIcon /></span>
-                        {formatGameNumber(organism.biomassCost)}
+                        {formatGameNumber(biomassCost)}
                       </span>
                       {organism.energyCost !== 0 &&
                         <span className="OrganismEnergyCost">
                           <span className="OrganismEnergyIcon" aria-label="energy"><EnergyIcon /></span>
-                          {formatGameNumber(organism.energyCost)}
+                          {formatGameNumber(energyCost)}
                         </span>
                       }
                     </span>
                   </div>
                   <button
                     className="Reproduce"
-                    disabled={evolutionDisabled || (biomass < organism.biomassCost) || (energy < organism.energyCost)}
+                    disabled={evolutionDisabled || (biomass < biomassCost) || (energy < energyCost)}
                     onClick={() => {
                       actions.speciesEvolution(organism.name)
                     }}
