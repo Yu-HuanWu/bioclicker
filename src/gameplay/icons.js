@@ -41,6 +41,53 @@ export function SparkleIcon({ className = "" }) {
   )
 }
 
+export function SkullIcon({ className = "" }) {
+  return (
+    <PixelSvg className={className}>
+      <rect x="5" y="2" width="6" height="1" fill="#fecaca"/>
+      <rect x="4" y="3" width="8" height="1" fill="#fca5a5"/>
+      <rect x="5" y="3" width="4" height="1" fill="#fecaca"/>
+      <rect x="3" y="4" width="10" height="5" fill="#f87171"/>
+      <rect x="4" y="9" width="8" height="1" fill="#ef4444"/>
+      <rect x="5" y="10" width="6" height="2" fill="#ef4444"/>
+      <rect x="5" y="6" width="2" height="2" fill="#450a0a"/>
+      <rect x="9" y="6" width="2" height="2" fill="#450a0a"/>
+      <rect x="7" y="9" width="2" height="1" fill="#450a0a"/>
+      <rect x="5" y="12" width="1" height="2" fill="#fca5a5"/>
+      <rect x="7" y="12" width="2" height="2" fill="#fca5a5"/>
+      <rect x="10" y="12" width="1" height="2" fill="#fca5a5"/>
+    </PixelSvg>
+  )
+}
+
+export function ArrowUpIcon({ className = "" }) {
+  return (
+    <PixelSvg className={className}>
+      <rect x="7" y="2" width="2" height="1" fill="#a7f3d0"/>
+      <rect x="6" y="3" width="4" height="1" fill="#6ee7b7"/>
+      <rect x="5" y="4" width="6" height="1" fill="#34d399"/>
+      <rect x="4" y="5" width="8" height="1" fill="#34d399"/>
+      <rect x="3" y="6" width="10" height="1" fill="#10b981"/>
+      <rect x="6" y="7" width="4" height="7" fill="#10b981"/>
+      <rect x="7" y="4" width="2" height="9" fill="#6ee7b7"/>
+    </PixelSvg>
+  )
+}
+
+export function ArrowDownIcon({ className = "" }) {
+  return (
+    <PixelSvg className={className}>
+      <rect x="6" y="2" width="4" height="7" fill="#ea580c"/>
+      <rect x="3" y="9" width="10" height="1" fill="#ea580c"/>
+      <rect x="4" y="10" width="8" height="1" fill="#f97316"/>
+      <rect x="5" y="11" width="6" height="1" fill="#f97316"/>
+      <rect x="6" y="12" width="4" height="1" fill="#fb923c"/>
+      <rect x="7" y="13" width="2" height="1" fill="#fed7aa"/>
+      <rect x="7" y="3" width="2" height="9" fill="#fb923c"/>
+    </PixelSvg>
+  )
+}
+
 export function BiomassIcon({ className = "" }) {
   return (
     <PixelSvg className={className}>
