@@ -231,12 +231,12 @@ const getInitialOrganisms = () => ({
         text: "prehistoric shark, doo doo doo~",
         imagePath: "",
     },
-    "Lungfish": {
+    "Tiktaalik": {
         bps: 400,
         eps: 0,
         biomassCost: 28000,
         energyCost: 19000,
-        name: "Lungfish",
+        name: "Tiktaalik",
         require: {
             trait: "Lung",
             species: "Shark",
@@ -244,7 +244,7 @@ const getInitialOrganisms = () => ({
         role: Role.Consumer,
         era: Era.II,
         text: "One small breath for fish, one giant breath for vertebrates.",
-        imagePath: "",
+        imagePath: "graphics/Tiktaalik.png",
     },
     "Trilobite": {
         bps: 100,
@@ -259,7 +259,7 @@ const getInitialOrganisms = () => ({
         role: Role.Consumer,
         era: Era.II,
         text: "Not the first in the sea, but one of the first to see.",
-        imagePath: "",
+        imagePath: "graphics/Trilobite.png",
     },
     "Crab": {
         bps: 200,
@@ -274,7 +274,7 @@ const getInitialOrganisms = () => ({
         role: Role.Consumer,
         era: Era.II,
         text: "Crab Rave~",
-        imagePath: "",
+        imagePath: "graphics/Crab.png",
     },
     "Spider": {
         bps: 250,
@@ -289,7 +289,7 @@ const getInitialOrganisms = () => ({
         role: Role.Consumer,
         era: Era.II,
         text: "There's nothing to fear except fear itself, and spider.",
-        imagePath: " ",
+        imagePath: "graphics/Spider.png",
     },
     "Pine": {
         bps: 300,
@@ -314,7 +314,7 @@ const getInitialOrganisms = () => ({
         name: "Frog",
         require: {
             trait: "Stratum Corneum",
-            species: "Lungfish",
+            species: "Tiktaalik",
         },
         role: Role.Consumer,
         era: Era.III,
@@ -329,7 +329,7 @@ const getInitialOrganisms = () => ({
         name: "Newt",
         require: {
             trait: "Stratum Corneum",
-            species: "Lungfish",
+            species: "Tiktaalik",
         },
         role: Role.Consumer,
         era: Era.III,
@@ -344,7 +344,7 @@ const getInitialOrganisms = () => ({
         name: "Platypus",
         require: {
             trait: "Tetrapod Limbs",
-            species: "Lungfish",
+            species: "Tiktaalik",
         },
         role: Role.Consumer,
         era: Era.III,
@@ -615,7 +615,7 @@ const getInitialTraits = () => ({
         biomassCost: 19000,
         energyCost: 4000,
         name: "Lung",
-        text: "Required for Lungfish, X2 Energy per tap!",
+        text: "Required for Tiktaalik, X2 Energy per tap!",
         require: {
             trait: "Vertebrate",
             species: "Shark",
@@ -666,7 +666,7 @@ const getInitialTraits = () => ({
         text: "Required for Platypus",
         require: {
             trait: "Lung",
-            species: "Lungfish",
+            species: "Tiktaalik",
         },
     },
     "Stratum Corneum": {
@@ -678,7 +678,7 @@ const getInitialTraits = () => ({
         text: "Required for Frog and Newt",
         require: {
             trait: "Tetrapod Limbs",
-            species: "Lungfish",
+            species: "Tiktaalik",
         },
     },
 });
